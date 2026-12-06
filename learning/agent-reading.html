@@ -157,9 +157,22 @@ footer{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 48px;font-size:13.5
 {"type": "tool_use", "id": "toolu_01A", "name": "get_backlog_issue",
  "input": {"issue_key": "EDIT-123"}}
 
+# 3. アプリ（自分のPythonコード）が実際に実行する
+#    ここはモデルとのやりとりではないので、JSONではなくふつうのコード
+if block.name == "get_backlog_issue":
+    key = block.input["issue_key"]                     # モデルが選んだ引数
+    r = httpx.get(f"{BACKLOG_URL}/api/v2/issues/{key}",
+                  params={"apiKey": BACKLOG_API_KEY})  # キーはアプリだけが持つ
+    issue = r.json()
+    result = {"summary": issue["summary"], "status": issue["status"]["name"]}
+
 // 4. アプリが返す結果
 {"type": "tool_result", "tool_use_id": "toolu_01A",
- "content": "{\"summary\": \"12/5号メルマガ\", \"status\": \"処理中\"}"}</code></pre>
+ "content": "{\"summary\": \"12/5号メルマガ\", \"status\": \"処理中\"}"}
+
+// 5. モデルが結果を読んで返す最終回答（stop_reason: "end_turn"）
+{"type": "text", "text": "EDIT-123「12/5号メルマガ」は現在『処理中』です。"}</code></pre>
+<p>3番だけ形が違うのは、ここが<b>モデルの外</b>で起きているからです。1・2・4・5はモデルとアプリの間でやりとりするメッセージ（JSON）ですが、3はアプリが自分のコードでBacklogのAPIを呼んでいるだけで、モデルはこの中身を見ません。APIキーもモデルには渡らず、アプリの中にだけあります。</p>
 <p>つまり<b>実行権限を持っているのは常にアプリ側</b>です。モデルが危険なことを「したがって」も、アプリが実行しなければ何も起きません。Claude Codeが「このコマンドを実行してよいですか？」と聞いてくるのは、このステップ3に人間の確認を挟んでいるからです。</p>
 <h3>ツールの説明文はプロンプトそのもの</h3>
 <p>モデルはツールの中身を見られません。見えるのは名前と説明と引数の定義だけ。だから「いつ使うか」「いつ使わないか」「引数の例」を説明に書くと、選び方が目に見えて良くなります。</p>
