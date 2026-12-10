@@ -21,6 +21,7 @@
   --f-m:ui-monospace,"SFMono-Regular",Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--f-b);overflow-x:clip}
 h1,h2,h3{font-family:var(--f-d);line-height:1.3;text-wrap:balance;margin:0}
 p{margin:0}
@@ -79,6 +80,29 @@ details p{margin-top:8px;color:var(--muted)}
 .nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px}
 .note{font-size:13.5px;color:var(--muted)}
 footer{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 48px;font-size:13.5px;color:var(--muted);display:grid;gap:6px}
+.daily{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.daily li{border:1.5px solid rgba(230,245,200,.45);border-radius:999px;padding:4px 12px 4px 6px;font-size:14px;color:#fff;display:flex;align-items:center;gap:8px}
+.daily b{width:22px;height:22px;border-radius:50%;background:var(--lime);color:#00463c;display:grid;place-items:center;font:700 12px/1 var(--f-d)}
+.review{background:var(--soft);border-radius:14px;padding:18px;display:grid;gap:12px;margin-bottom:36px}
+.review h2{font-size:22px}
+.recall,.links{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;background:var(--bg)}
+.card .q{font-weight:600}
+.from{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+textarea{font:16px/1.6 var(--f-b);width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:2px solid var(--w2);outline-offset:1px}
+.card .btn,.recall .btn{justify-self:start}
+.ans{display:grid;gap:8px;border-left:3px solid var(--w2);padding-left:12px}
+.grade{display:flex;gap:8px;flex-wrap:wrap}
+.btn.ok{background:transparent;color:var(--ink);border:1.5px solid #2e9e6a}
+.btn.ng{background:var(--coral-soft);color:var(--coral)}
+.sched,.graded{font-size:13.5px;color:var(--muted)}
+.day.closed>:not(.meta):not(h2):not(.recall):not(.links):not(.quiz):not(.nav){display:none}
+.weak li{font-size:14.5px}
+.howto{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:grid;gap:14px}
+.howto h2{font-size:24px;word-break:keep-all}
+.howto td:first-child{width:9em}
+.howto pre{white-space:pre-wrap}
 @media(max-width:600px){
   .line{grid-template-columns:1fr;gap:4px}
   .line-name b{display:inline;margin-right:8px}
@@ -94,13 +118,15 @@ footer{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 48px;font-size:13.5
 <header class="band">
   <div class="band-in">
     <h1>AIエージェントを<wbr>読む20日</h1>
-    <p class="lead">毎朝10分の読み物。AIエージェントがどう動いているかの根本から、Claude Codeなどの使いこなし、業務AI化で効く細かい知識、メモにあった「モデル契約・ベンチマーク・Pythonのバージョン・Postgres・クラウド3社」まで。1日読んだら最後の3問に答え、駅に印をつける。</p>
+    <p class="lead">毎朝10分の読み物。AIエージェントがどう動いているかの根本から、Claude Codeなどの使いこなし、業務AI化で効く細かい知識、メモにあった「モデル契約・ベンチマーク・Pythonのバージョン・Postgres・クラウド3社」まで。読むだけで終わらせず、思い出して書く・つなげる・忘れた頃に解き直す、の流れで定着させる。</p>
+    <ol class="daily" aria-label="毎朝の流れ"><li><b>1</b>復習 5分</li><li><b>2</b>読む 10分</li><li><b>3</b>閉じて書き出す 3分</li><li><b>4</b>前の駅とつなげる 2分</li><li><b>5</b>3問に答える</li></ol>
     <nav class="map" id="map" aria-label="20日の路線図"></nav>
     <div class="band-foot"><a class="btn" id="next" href="#day-01">今日の駅へ</a><span id="count"></span></div>
   </div>
 </header>
 
 <main>
+<section class="review" id="review" hidden></section>
 
 <!-- ========== 第1週 ========== -->
 <article class="day" id="day-01" data-w="1" data-t="LLMの正体">
@@ -724,6 +750,42 @@ LIMIT 5;</code></pre>
 <nav class="nav" id="pager" aria-label="前後の日"></nav>
 </main>
 
+<section class="howto" id="howto">
+  <h2>このやり方の理由</h2>
+  <p>「GraphRAGを『学習ツール』として使ったら知識の定着率が変わった」という記事で紹介されていた学習法を取り入れています。AIの説明を読んで分かった気になるだけでは定着しない（流暢性の錯覚）、というのが出発点です。</p>
+  <div class="scroll"><table><thead><tr><th>学習法</th><th>このページのどこでやるか</th></tr></thead><tbody>
+  <tr><td>検索練習（思い出して書く）</td><td>3問は答えを見る前に自分の言葉で書く。「閉じて書き出す」で本文を隠して要点を3つ書く</td></tr>
+  <tr><td>間隔反復（忘れた頃に解き直す）</td><td>○×を付けた問題が、上の「今日の復習」に出る。×が○より多ければ翌日、それ以外は 2の(○の数−×の数)乗 日後。最大90日</td></tr>
+  <tr><td>精緻化（つなげる）</td><td>「前の駅とつなげる」で、今日の概念と前の日の概念の関係を1文で書く。これも復習に出る</td></tr>
+  <tr><td>望ましい困難</td><td>少し忘れかけた頃に、ヒントなしで思い出す。きついと感じるのは効いている証拠</td></tr>
+  <tr><td>間違いの記録</td><td>「今日の復習」の下にある「間違いの記録」に、×の多い問題と最後の自分の答えが残る。弱点の傾向を見る</td></tr>
+  <tr><td>交互に混ぜる</td><td>復習は複数の日の問題が混ざって出る</td></tr>
+  </tbody></table></div>
+  <p class="note">記録はこのブラウザの中だけに保存される。スマホとPCでは別々になるので、毎朝読む端末を1つに決める。</p>
+  <h2>会社のClaudeの<wbr>毎朝の学習にも入れる</h2>
+  <p>ロードマップの学習は会社のClaudeが毎朝届けているので、同じやり方をそちらにも入れる指示文です。プロジェクトの指示やCLAUDE.mdに貼り付けて使います。</p>
+  <pre id="prompt">毎朝の学習を、次の順番で進めてください。
+
+1. 復習（最初の5分）
+   これまでに学んだ項目から、今日が出題日のものを最大5問出す。違う日の項目を混ぜる。
+   答えはすぐ見せず、私が自分の言葉で答えてから採点する。
+   項目ごとに、正解数・不正解数・私の答え・間違いの内容・次の出題日を学習ログに記録する。
+   次の出題日：不正解数が正解数を上回るなら翌日。それ以外は 2^(正解数−不正解数) 日後。最大90日。
+2. 今日の学習
+   いつも通り。説明は短くし、答えを先に教えず、ヒントは段階的に出す。
+3. 閉じて書き出す
+   学習のあと、資料を見ずに要点を3つ私に書かせ、抜けと誤りを指摘する。
+   書けなかった点は、翌日の復習の項目に加える。
+4. つなげる
+   今日の概念が、これまでに学んだどの概念とどう関係するかを、私に1文で書かせる。
+   その関係も「AとBはどうつながる？」という復習の項目として記録する。
+   どの概念ともつながらないものは「理解の空白」としてログに残す。
+5. 週に1回（日曜）
+   間違いの多い項目とその傾向、理解の空白をまとめ、翌週の学習の重点を提案する。</pre>
+  <button class="btn ghost" type="button" data-act="copy">指示文をコピー</button>
+  <p class="note">いずれ、この学習ログをPostgresとpgvector（Day 19）で自分のGraphRAG風の仕組みにすると、フェーズ2の個人開発の題材にもなる。</p>
+</section>
+
 <footer>
   <p>2026年12月4日時点の内容。製品名、料金、ベンチマークの中身は変わるので、使う前に各社の公式ページで確認する。</p>
   <p>参考：Anthropic「Building effective agents」、Claude API ドキュメント（ツール使用・プロンプトキャッシュ）、artificialanalysis.ai、RoboDojo（arXiv 2607.04434）、Simon Willison「The lethal trifecta」。</p>
@@ -732,46 +794,167 @@ LIMIT 5;</code></pre>
 
 <script>
 {
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const days=[...document.querySelectorAll('.day')];
+const byId=Object.fromEntries(days.map(d=>[d.id,d]));
 const weeks=[['第1週','エージェントの根本'],['第2週','使いこなす'],['第3週','業務AI化の実務'],['第4週','メモの宿題']];
 const colors=['var(--w1)','var(--w2)','var(--w3)','var(--w4)'];
-const KEY='agent-reading-done';
-let done=new Set();
-try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
-days.forEach(d=>{d.style.setProperty('--c',colors[d.dataset.w-1])});
+const load=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let done=new Set(load('agent-reading-done',[]));
+const srs=load('agent-reading-srs',{});
+const notes=load('agent-reading-notes',{});
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
+const addDays=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return ymd(d)};
+const md=s=>{const p=s.split('-');return `${+p[1]}/${+p[2]}`};
+const interval=(c,i)=>i>c?1:Math.min(2**(c-i),90);
+const dname=n=>`Day ${n} ${byId['day-'+pad(n)].dataset.t}`;
+
+// 日と日のつながり：[新しい日, 前の日, Claudeの考えたつながり]
+const links=[
+[2,1,'ツールの定義も、ツールの結果も、毎回送り直す会話（コンテキスト）の一部としてモデルに渡る。'],
+[3,2,'エージェントは、ツール使用をモデルが「終わり」と言うまでループで回したもの。'],
+[4,1,'コンテキストウィンドウの上限が、エージェントが続けられる作業量の上限になる。'],
+[4,3,'ループを1周するたびにツールの結果が履歴に積み上がり、コンテキストを埋めていく。'],
+[5,3,'同じモデルでも製品の出来が違うのは、主にハーネスが違うから。'],
+[6,2,'MCPは、ツールの定義と実行を別のサーバーに切り出して、どのアプリからも使えるようにしたもの。'],
+[6,4,'スキルやサブエージェントは、コンテキストを節約するための仕組み。'],
+[7,2,'ツールを実際に実行するのはアプリ側なので、実行の前に人の承認を挟める。'],
+[7,6,'CLAUDE.mdのお願いでは防げないことを、権限設定やフックの強制で防ぐ。'],
+[8,4,'良い指示とは、限られたコンテキスト（机の上）に、必要な情報だけを過不足なく置くこと。'],
+[9,3,'試して、結果を確かめて、直す。この確かめる手段がループを強くする。'],
+[10,3,'ワークフローは、ループの順番をモデルではなく人が決めたもの。'],
+[11,1,'出力が毎回揺らぐので、毎回同じ結果が必要な処理はコードでやる。'],
+[11,7,'人の承認は、取り消せない操作の直前に置く。'],
+[12,2,'ツールの引数として出させるのも、構造化出力の一つの方法。'],
+[12,9,'スキーマとpydanticでの検証は、AIの出力を確かめる手段の一つ。'],
+[13,1,'料金も速度も、トークンの数で決まる。'],
+[13,4,'プロンプトキャッシュは、毎回同じ先頭部分を安く速く読ませる仕組み。'],
+[14,9,'評価（eval）は、仕組み全体に対する「確かめる手段」。'],
+[15,7,'会社のデータを渡してよいのは、会社が契約・許可したモデルだけ。'],
+[15,13,'モデルの使い比べは、品質・速度・費用の3つの軸で行う。'],
+[16,14,'ベンチマークは、世界共通の問題で行った評価（eval）。'],
+[17,13,'Artificial Analysisの速度（TTFT、出力速度）と価格は、Day 13の費用と速度の設計にそのまま使える。'],
+[17,14,'公開の数字で候補を絞り、最後は自分の業務の評価データで決める。'],
+[18,9,'ライブラリの版を固定すると、テストの結果をどこでも再現できる。'],
+[19,1,'モデルは何も覚えないので、覚える役はデータベースが担う。'],
+[19,11,'UNIQUE制約で二重処理を防ぎ（冪等性）、状態の台帳で途中から再開できる。'],
+[19,6,'行ごとの権限（Row Level Security）は、DB側でかける「強制」。'],
+[20,7,'APIキーはSecret Managerに置き、必要最小限の権限だけを渡す。'],
+[20,19,'Postgresは、クラウドのマネージドサービス（Cloud SQLなど）に置く。']
+];
+
+const cards={};
+days.forEach(d=>{
+  d.style.setProperty('--c',colors[d.dataset.w-1]);
+  const n=+d.id.slice(4),quiz=d.querySelector('.quiz');
+  const qs=[...quiz.querySelectorAll('details')].map((el,k)=>{
+    const id=`${d.id}-q${k+1}`;
+    cards[id]={id,day:d.id,q:el.querySelector('summary').textContent.replace(/^Q\d\.\s*/,''),a:el.querySelector('p').textContent};
+    return id});
+  quiz.innerHTML=`<h3>確認の3問</h3><p class="note">答えを見る前に、自分の言葉で書く。思い出す行為そのものが記憶を強くする。○×を付けると、忘れかけた頃に「今日の復習」に出る。</p>`+qs.map(id=>`<div class="card" data-id="${id}"></div>`).join('');
+  const rc=document.createElement('section');rc.className='recall';
+  rc.innerHTML=`<h3>閉じて書き出す</h3><p class="note">読み終えたら本文を隠し、今日の要点を3つ自分の言葉で書く。書けなかったところが、もう一度読む場所。</p><textarea data-note="${d.id}" rows="4" placeholder="1.&#10;2.&#10;3."></textarea><button class="btn ghost" type="button" data-act="close">本文を隠す</button>`;
+  quiz.before(rc);
+  const mine=links.filter(e=>e[0]===n);
+  if(mine.length){
+    mine.forEach(([a,b,t])=>{const id=`link-${a}-${b}`;cards[id]={id,day:d.id,q:`${dname(a)} と ${dname(b)} は、どうつながる？`,a:t}});
+    const lk=document.createElement('section');lk.className='links';
+    lk.innerHTML=`<h3>前の駅とつなげる</h3><p class="note">新しい概念を、すでに知っている概念と結びつける。答えを見る前に1文で書く。つながりも復習に出る。</p>`+mine.map(([a,b])=>`<div class="card" data-id="link-${a}-${b}"></div>`).join('');
+    quiz.before(lk);
+  }
+});
+document.querySelectorAll('textarea[data-note]').forEach(t=>{t.value=notes[t.dataset.note]||''});
+
+function cardHTML(id,ctx){
+  const c=cards[id],s=srs[id];
+  return `<p class="q">${ctx?`<span class="from">${esc(dname(+c.day.slice(4)))}から</span>`:''}${esc(c.q)}</p>
+  <textarea rows="2" placeholder="答えを見る前に、自分の言葉で"></textarea>
+  <button class="btn ghost" type="button" data-act="reveal">答えを見る</button>
+  <div class="ans" hidden><p>${esc(c.a)}</p><div class="grade"><button class="btn ok" type="button" data-act="ok">○ 言えた</button><button class="btn ng" type="button" data-act="ng">× 言えなかった</button></div></div>
+  ${s?`<p class="sched">これまで ○${s.c} ×${s.i} · 次の出題 ${md(s.due)}</p>`:''}`;
+}
+function paint(root){root.querySelectorAll('.card').forEach(el=>{el.innerHTML=cardHTML(el.dataset.id,el.dataset.ctx)})}
+
+function dueList(){
+  const t=today(),ids=[];
+  Object.values(cards).forEach(c=>{const s=srs[c.id];if(s?s.due<=t:done.has(c.day))ids.push(c.id)});
+  const w=id=>{const s=srs[id];return s&&s.i>s.c?0:1};
+  return ids.sort((a,b)=>w(a)-w(b)||((srs[a]?.due||'')<(srs[b]?.due||'')?-1:1));
+}
+function renderReview(){
+  const box=document.getElementById('review');
+  if(!done.size&&!Object.keys(srs).length){box.hidden=true;return}
+  const due=dueList(),pick=due.slice(0,5);
+  const weak=Object.entries(srs).filter(([id,s])=>s.i>0&&cards[id]).sort((a,b)=>b[1].i-a[1].i||a[1].c-b[1].c).slice(0,10);
+  box.hidden=false;
+  box.innerHTML=`<h2>今日の復習 ${pick.length}問</h2>
+  <p class="note">${pick.length?'忘れかけた頃に出る問題。今日の駅を読む前に解く。':'今日が出題日の問題はない。そのまま今日の駅へ。'}${due.length>5?` 残り${due.length-5}問は明日以降に回る。`:''}</p>
+  ${pick.map(id=>`<div class="card" data-id="${id}" data-ctx="1"></div>`).join('')}
+  ${weak.length?`<details class="weak"><summary>間違いの記録（×の多い順）</summary><ul>${weak.map(([id,s])=>{const last=[...(s.h||[])].reverse().find(x=>!x.ok);return `<li><b>×${s.i} ○${s.c}</b> ${esc(cards[id].q)}${last&&last.a?`<br><span class="note">最後に間違えた答え：${esc(last.a)}</span>`:''}</li>`}).join('')}</ul></details>`:''}`;
+  paint(box);
+}
+
+function grade(el,ok){
+  const id=el.dataset.id,ans=el.querySelector('textarea').value.trim();
+  const s=srs[id]||{c:0,i:0,h:[]};
+  if(ok)s.c++;else s.i++;
+  const iv=interval(s.c,s.i);
+  s.due=addDays(iv);s.h=[...(s.h||[]),{d:today(),ok,a:ans.slice(0,200)}].slice(-10);
+  srs[id]=s;store('agent-reading-srs',srs);
+  el.querySelector('.grade').outerHTML=`<p class="graded">${ok?'○':'×'} 記録した。次は${iv===1?'明日':iv+'日後'}（${md(s.due)}）に出る。</p>`;
+  const sc=el.querySelector('.sched');if(sc)sc.remove();
+  renderMap(location.hash.slice(1));
+}
+
 const map=document.getElementById('map'),pager=document.getElementById('pager');
 const nextUnread=()=>days.find(d=>!done.has(d.id))||days[0];
 function renderMap(cur){
   map.innerHTML=weeks.map((w,i)=>{
     const ds=days.filter(d=>d.dataset.w==i+1);
     return `<div class="line" style="--c:${colors[i]}"><p class="line-name"><b>${w[0]}</b>${w[1]}</p><ol class="stops">${ds.map(d=>{
-      const n=d.id.slice(4);
-      return `<li><a href="#${d.id}" class="${done.has(d.id)?'done':''} ${d.id===cur?'cur':''}" aria-label="Day ${+n} ${d.dataset.t}${done.has(d.id)?'（読了）':''}"><span class="stn">${+n}</span><span class="stn-t">${d.dataset.t}</span></a></li>`}).join('')}</ol></div>`}).join('');
-  document.getElementById('count').textContent=`読了 ${done.size} / ${days.length}駅`;
-  const nx=nextUnread();
-  const btn=document.getElementById('next');
+      const n=+d.id.slice(4);
+      return `<li><a href="#${d.id}" class="${done.has(d.id)?'done':''} ${d.id===cur?'cur':''}" aria-label="Day ${n} ${d.dataset.t}${done.has(d.id)?'（読了）':''}"><span class="stn">${n}</span><span class="stn-t">${d.dataset.t}</span></a></li>`}).join('')}</ol></div>`}).join('');
+  document.getElementById('count').textContent=`読了 ${done.size} / ${days.length}駅 · 今日の復習 ${dueList().length}問`;
+  const nx=nextUnread(),btn=document.getElementById('next');
   btn.href='#'+nx.id;
-  btn.textContent=done.size===days.length?'最初の駅から復習する':`今日の駅へ：Day ${+nx.id.slice(4)}`;
+  btn.textContent=done.size===days.length?'最初の駅から見直す':`今日の駅へ：Day ${+nx.id.slice(4)}`;
 }
 function show(){
-  const id=location.hash.slice(1);
-  const d=days.find(x=>x.id===id)||nextUnread();
+  const id=location.hash.slice(1),d=byId[id]||nextUnread();
   days.forEach(x=>x.classList.toggle('on',x===d));
+  if(!d.dataset.painted){paint(d);d.dataset.painted=1}
   const i=days.indexOf(d),prev=days[i-1],next=days[i+1];
   pager.innerHTML=`${prev?`<a class="btn ghost" href="#${prev.id}">← Day ${i}</a>`:'<span></span>'}
-    <button class="btn" id="mark" type="button">${done.has(d.id)?'読了を取り消す':'読んだ・3問に答えた'}</button>
+    <button class="btn" id="mark" type="button">${done.has(d.id)?'読了を取り消す':'読んだ・書いた・答えた'}</button>
     ${next?`<a class="btn ghost" href="#${next.id}">Day ${i+2} →</a>`:'<span></span>'}`;
   d.appendChild(pager);
   document.getElementById('mark').onclick=()=>{
     if(done.has(d.id))done.delete(d.id);else done.add(d.id);
-    save();renderMap(d.id);
+    store('agent-reading-done',[...done]);
     if(done.has(d.id)&&next){location.hash=next.id}else{show()}
   };
   renderMap(d.id);
-  if(id&&days.includes(d))d.scrollIntoView({block:'start'});
+  if(byId[id])d.scrollIntoView({block:'start'});
 }
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act,card=b.closest('.card');
+  if(act==='reveal'){card.querySelector('.ans').hidden=false;b.remove()}
+  else if(act==='ok'||act==='ng')grade(card,act==='ok');
+  else if(act==='close'){const d=b.closest('.day'),on=d.classList.toggle('closed');b.textContent=on?'本文を表示':'本文を隠す'}
+  else if(act==='copy'){
+    const t=document.getElementById('prompt').textContent;
+    try{navigator.clipboard.writeText(t).then(()=>{b.textContent='コピーした'},()=>{b.textContent='コピーできなかった。上の枠を選択してコピー'})}
+    catch(err){b.textContent='コピーできなかった。上の枠を選択してコピー'}
+  }
+});
+document.addEventListener('input',e=>{const k=e.target.dataset.note;if(k){notes[k]=e.target.value;store('agent-reading-notes',notes)}});
 window.addEventListener('hashchange',show);
+renderReview();
 show();
 }
 </script>
