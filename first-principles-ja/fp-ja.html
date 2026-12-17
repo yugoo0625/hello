@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>第一原理思考であらゆる問題を解く方法</title>
+<style>
+@page {
+  size: 720pt 900pt;
+  margin: 70pt 46pt 46pt 46pt;
+  @top-left { content: "第一原理思考であらゆる問題を解く方法"; font-family: "Noto Serif CJK JP"; font-size: 8pt; letter-spacing: 0.25em; color: #222; vertical-align: bottom; padding-bottom: 16pt; }
+  @top-right { content: counter(page); font-family: "Noto Serif CJK JP"; font-size: 8pt; color: #222; vertical-align: bottom; padding-bottom: 16pt; }
+}
+@page :first {
+  margin-top: 38pt;
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+:root { --navy: #1f3566; --light: #dde3ee; --rulebg: #e8edf4; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: "Noto Serif CJK JP", "IPAMincho", serif;
+  font-size: 11.2pt;
+  line-height: 1.85;
+  color: #151515;
+  font-feature-settings: "palt" 0;
+}
+.title {
+  border-top: 4pt solid #111;
+  border-bottom: 0.75pt solid #777;
+  padding: 26pt 0 22pt;
+  margin-bottom: 20pt;
+}
+.title h1 { margin: 0; font-weight: 400; font-size: 34pt; line-height: 1.45; letter-spacing: 0.02em; }
+.title h1 em { font-style: normal; color: var(--navy); font-weight: 500; font-size: 42pt; display: block; letter-spacing: 0.04em; }
+.cols {
+  column-count: 2;
+  column-gap: 32pt;
+  column-rule: 0.75pt solid #444;
+  column-fill: auto;
+}
+p { margin: 0 0 0.6em; text-align: justify; line-break: strict; }
+p.in { text-indent: 1em; margin-top: -0.3em; }
+.dropcap::first-letter {
+  float: left; font-size: 52pt; line-height: 1; margin: 4pt 6pt 0 0; font-weight: 400;
+}
+.sec { break-inside: avoid; break-after: avoid; margin-top: 18pt; }
+.sec .num { font-size: 7.5pt; letter-spacing: 0.3em; color: var(--navy); margin-bottom: 2pt; }
+h2 { margin: 0 0 6pt; font-size: 16pt; font-weight: 900; line-height: 1.4; letter-spacing: 0.02em; }
+.rule {
+  background: var(--rulebg);
+  padding: 10pt 14pt 11pt;
+  margin: 12pt 0 6pt;
+  break-inside: avoid;
+}
+.rule .lbl { font-size: 7pt; letter-spacing: 0.3em; color: var(--navy); margin-bottom: 3pt; }
+.rule .txt { font-size: 10.2pt; line-height: 1.75; color: #222; }
+figure { margin: 14pt 0 14pt; break-inside: avoid; text-align: center; }
+figure svg { display: inline-block; }
+svg text { font-family: "Noto Serif CJK JP", serif; fill: #111; }
+svg .navy { fill: var(--navy); }
+b { font-weight: 900; }
+ol.steps { list-style: none; padding: 0; margin: 6pt 0 0; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 24pt; margin-bottom: 6pt; line-height: 1.7; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2pt; font-style: italic; font-size: 15pt; color: var(--navy); font-family: "Liberation Serif", serif; }
+.q { margin-bottom: 0.55em; }
+</style>
+</head>
+<body>
+
+<div class="title">
+  <h1>あらゆる問題を解くための<em>第一原理思考</em>の使い方</h1>
+</div>
+
+<div class="cols">
+
+<p class="dropcap">多くの人は、問題をコピーで解決しています。同じ問題を他の人がどう扱ったかを見て、だいたい同じことをするのです。日常のほとんどの問題ではこれでうまくいき、時間も大きく節約できます。</p>
+<p>うまくいかなくなるのは、問題が難しいとき、新しいとき、行き詰まっているときです。誰かの答えをコピーすると、その答えに込められたすべての前提も一緒にコピーすることになります。間違った前提も含めて。第一原理思考とは、問題を「確実に正しいとわかっている少数のこと」まで分解し、代わりにそこから答えを組み立てていく習慣のことです。</p>
+
+<div class="sec"><div class="num">SECTION 01</div><h2>コピーと推論</h2></div>
+<p>決断にたどり着く方法は二つあります。一つ目はコピーすること。他の人がうまくいったように見えるから、同じことをする。これを<b>類推</b>による推論と呼びます。二つ目は、自分自身の状況の事実から出発し、そこから答えを導き出すこと。これが<b>第一原理</b>からの推論です。</p>
+
+<figure>
+<svg width="300" height="190" viewBox="0 0 300 190">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#111" stroke-width="1.6"/></marker>
+  </defs>
+  <text x="22" y="22" font-size="12" text-anchor="middle">問題</text>
+  <text x="278" y="22" font-size="12" text-anchor="middle">答え</text>
+  <text x="150" y="33" font-size="12" text-anchor="middle">コピー</text>
+  <line x1="28" y1="40" x2="268" y2="40" stroke="#111" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+  <path d="M22,47 C30,140 70,150 150,150 C230,150 262,135 276,50" fill="none" stroke="#111" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="22" cy="40" r="5.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <circle cx="278" cy="40" r="5.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="150" y="141" font-size="12" text-anchor="middle">推論</text>
+  <rect x="2" y="160" width="296" height="26" rx="4" fill="#dde3ee" stroke="#1f3566" stroke-width="1.6"/>
+  <rect x="126" y="162" width="48" height="22" fill="#fff"/>
+  <text x="150" y="178" font-size="12" text-anchor="middle">事実</text>
+</svg>
+</figure>
+
+<p>両親も兄もみな会計士になったからという理由で、進路を選ぶ人を想像してみてください。家族にとってうまくいった道なので、その選択は安全に感じられます。しかし、それがこの人自身に合っているのか、何が得意で何が好きなのかを、誰も確かめていません。その選択は推論されたのではなく、コピーされたのです。コピーは速く、たいていは問題ありません。困るのは、理由が見えなくなることです。そのため、その理由がもう自分には当てはまらなくなっても気づけません。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">他の人がやっているからという理由で何かをしていると気づいたら、立ち止まって、その人たちの理由が自分にも当てはまるかを確かめましょう。</div></div>
+
+<div class="sec"><div class="num">SECTION 02</div><h2>第一原理とは何か</h2></div>
+<p>第一原理とは、それ以上分解できない事実のことです。誰かの意見にも、物事が普段どう行われているかにも左右されません。二千年以上前、アリストテレスはこれを「物事が知られるための最初の基盤」と表現しました。</p>
+
+<figure>
+<svg width="260" height="160" viewBox="0 0 260 160">
+  <g stroke="#111" stroke-width="1.6">
+    <!-- bottom row filled -->
+    <rect x="10" y="108" width="38" height="25" rx="4" fill="#dde3ee"/>
+    <rect x="50" y="108" width="38" height="25" rx="4" fill="#dde3ee"/>
+    <rect x="90" y="108" width="38" height="25" rx="4" fill="#dde3ee"/>
+    <rect x="130" y="108" width="38" height="25" rx="4" fill="#dde3ee"/>
+    <rect x="170" y="108" width="38" height="25" rx="4" fill="#dde3ee"/>
+    <rect x="30" y="82" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="70" y="82" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="110" y="82" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="150" y="82" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="50" y="56" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="90" y="56" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="130" y="56" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="70" y="30" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="110" y="30" width="38" height="25" rx="4" fill="#fff"/>
+    <rect x="90" y="4" width="38" height="25" rx="4" fill="#fff"/>
+  </g>
+  <path d="M222,4 L228,4 L228,106 L222,106" fill="none" stroke="#111" stroke-width="1.6"/>
+  <text x="236" y="60" font-size="12">信念</text>
+  <text x="109" y="154" font-size="12" text-anchor="middle">第一原理</text>
+</svg>
+</figure>
+
+<p>あなたが抱いているすべての信念は、その下にある別の信念の上に成り立っています。それぞれが何に基づいているのかを問い続けていけば、やがて、単純に正しいためにそれ以上疑いようのないものに行き着きます。それがあなたの第一原理です。その上にあるものはすべて、たとえ長い間同じやり方で行われてきたとしても、変えることができます。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">問題について信じていることは、すべて疑ってかかりましょう。ただし、一番下にある事実だけは例外です。</div></div>
+
+<div class="sec"><div class="num">SECTION 03</div><h2>事実と思い込み</h2></div>
+<p>人が問題について「知っている」ことのほとんどは、事実ではありません。それは<b>思い込み</b>、つまり確かめずに信じていることです。内側からは、思い込みは事実とまったく同じように感じられます。だからこそ見つけるのが難しいのです。</p>
+
+<figure>
+<svg width="240" height="130" viewBox="0 0 240 130">
+  <text x="60" y="16" font-size="12" text-anchor="middle">事実</text>
+  <text x="180" y="16" font-size="12" text-anchor="middle">思い込み</text>
+  <line x1="0" y1="26" x2="240" y2="26" stroke="#111" stroke-width="1.8"/>
+  <line x1="120" y1="0" x2="120" y2="128" stroke="#111" stroke-width="1.8"/>
+  <line x1="16" y1="50" x2="98" y2="50" stroke="#111" stroke-width="2.4"/>
+  <g stroke="#1f3566" stroke-width="2.4">
+    <line x1="138" y1="50" x2="224" y2="50"/>
+    <line x1="138" y1="71" x2="210" y2="71"/>
+    <line x1="138" y1="92" x2="228" y2="92"/>
+    <line x1="138" y1="113" x2="202" y2="113"/>
+  </g>
+</svg>
+</figure>
+
+<p>自分は数学が苦手だと言う人を想像してみてください。その思い込みがどこから来たのかを探ると、12歳のときに一度テストで落第したことと、ため息をついた先生の姿が見つかります。それ以来、そのことを試したことは一度もありません。事実は、子どもの頃に一度テストに落ちたということです。「数学が苦手」というのはその事実の上に築かれた思い込みであり、それ以来、選んだ科目から応募しなかった仕事まで、多くのことを静かに決めてきました。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">問題について信じていることを、すべて書き出しましょう。それぞれの横に「事実」か「思い込み」かを書きます。自分で確かめたものだけを事実として数えましょう。</div></div>
+
+<div class="sec"><div class="num">SECTION 04</div><h2>根本にたどり着くまで「なぜ」を問う</h2></div>
+<p>問題の下を掘り下げる最も手早い方法は、なぜそれが起きるのかを問い、その答えについてさらに「なぜ」を問い、それを続けることです。トヨタはこれを工場の標準的な手法とし、<b>「なぜなぜ5回」</b>と呼びました。5回ほど繰り返せば、たいてい本当の原因にたどり着けるからです。</p>
+
+<figure>
+<svg width="240" height="250" viewBox="0 0 240 250">
+  <defs>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#111" stroke-width="1.6"/></marker>
+  </defs>
+  <g stroke="#111" stroke-width="1.8" fill="#fff">
+    <rect x="1" y="1" width="238" height="38" rx="5"/>
+    <rect x="1" y="69" width="238" height="38" rx="5"/>
+    <rect x="1" y="137" width="238" height="38" rx="5"/>
+  </g>
+  <rect x="1" y="205" width="238" height="40" rx="5" fill="#fff" stroke="#1f3566" stroke-width="2.4"/>
+  <text x="120" y="25" font-size="12.5" text-anchor="middle">仕事に遅刻する</text>
+  <text x="120" y="93" font-size="12.5" text-anchor="middle">家を出るのが遅い</text>
+  <text x="120" y="161" font-size="12.5" text-anchor="middle">鍵を探している</text>
+  <text x="120" y="230" font-size="12.5" text-anchor="middle" class="navy">鍵の定位置がない</text>
+  <g stroke="#111" stroke-width="1.6">
+    <line x1="120" y1="39" x2="120" y2="67" marker-end="url(#ad)"/>
+    <line x1="120" y1="107" x2="120" y2="135" marker-end="url(#ad)"/>
+    <line x1="120" y1="175" x2="120" y2="203" marker-end="url(#ad)"/>
+  </g>
+  <text x="128" y="59" font-size="10.5">なぜ？</text>
+  <text x="128" y="127" font-size="10.5">なぜ？</text>
+  <text x="128" y="195" font-size="10.5">なぜ？</text>
+</svg>
+</figure>
+
+<p>ほぼ毎朝、仕事に遅刻する人を想像してみてください。なぜ遅れるのか？ 予定より10分遅れて家を出るからです。なぜ遅れて出るのか？ その10分間、鍵や財布や社員証を探しているからです。なぜ探す必要があるのか？ それらが毎晩違う場所に置かれるからです。本当の原因は、寝坊でも、だらしない性格でもありません。鍵の定位置がないことであり、玄関にトレイを一つ置けば解決します。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">問題が繰り返し起きるなら、なぜ起きたのかを問い、その答えについてさらに「なぜ」を問いましょう。自分で直接変えられることにたどり着いたら、そこで止めます。</div></div>
+
+<div class="sec"><div class="num">SECTION 05</div><h2>部分に分解する</h2></div>
+<p>大きな問題は、一つのものとして考えるのが難しいものです。部分に分解すると、たいていはいくつかの小さな問題であることがわかり、その中には全体の印象よりずっと簡単なものもあります。</p>
+<p class="in">2000年代初め、イーロン・マスクは火星にロケットを送りたいと考えましたが、ロケットを1機買うと数千万ドルかかることがわかりました。その価格を受け入れる代わりに、彼はロケットが実際に何でできているのかを問いました。アルミニウム、チタン、銅、炭素繊維、そして燃料です。次に、それらの材料が市場でいくらするのかを調べました。答えは、完成したロケットの販売価格の約2パーセントでした。残りの価格は、ロケットの材料からではなく、それまでのロケットの作り方と売り方から生まれていたのです。</p>
+
+<figure>
+<svg width="280" height="230" viewBox="0 0 280 230">
+  <g stroke="#111" stroke-width="2" stroke-linejoin="round">
+    <path d="M118,52 C118,30 128,12 140,2 C152,12 162,30 162,52 Z" fill="#fff"/>
+    <rect x="122" y="54" width="36" height="134" rx="4" fill="#dde3ee"/>
+    <path d="M122,140 L102,188 L120,188" fill="none"/>
+    <path d="M158,140 L178,188 L160,188" fill="none"/>
+  </g>
+  <g stroke="#111" stroke-width="1.3">
+    <line x1="162" y1="28" x2="182" y2="28"/>
+    <line x1="100" y1="86" x2="120" y2="86"/>
+    <line x1="160" y1="108" x2="180" y2="108"/>
+    <line x1="98" y1="150" x2="114" y2="150"/>
+    <line x1="168" y1="166" x2="184" y2="166"/>
+  </g>
+  <text x="187" y="32" font-size="12">チタン</text>
+  <text x="96" y="90" font-size="12" text-anchor="end">アルミニウム</text>
+  <text x="185" y="112" font-size="12">炭素繊維</text>
+  <text x="94" y="154" font-size="12" text-anchor="end">銅</text>
+  <text x="189" y="170" font-size="12">燃料</text>
+  <text x="140" y="220" font-size="11.5" text-anchor="middle" class="navy">材料費：価格の約2%</text>
+</svg>
+</figure>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">問題を部分に分け、一つずつ見ていきましょう。最もコストがかかっている部分は、予想していた部分ではないことがよくあります。</div></div>
+
+<div class="sec"><div class="num">SECTION 06</div><h2>本当の目的を見つける</h2></div>
+<p>人はよく、自分が望んでいることと、それを手に入れる方法として思い込んでいたものとを混同します。この二つが混ざると、最初のアイデアに似た解決策ばかりを探すようになります。</p>
+<p class="in">マーケティングには古い格言があります。「人はドリルが欲しいのではない。壁の穴が欲しいのだ」。ドリルは穴を手に入れる方法の一つにすぎません。ドリルが欲しいと思っている人は、午後をまるごとドリルの比較に費やすでしょう。</p>
+
+<figure>
+<svg width="270" height="220" viewBox="0 0 270 220">
+  <defs>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#111" stroke-width="1.6"/></marker>
+  </defs>
+  <rect x="220" y="2" width="38" height="180" rx="5" fill="#e8e9ec" stroke="#111" stroke-width="1.8"/>
+  <circle cx="239" cy="92" r="10" fill="#fff" stroke="#1f3566" stroke-width="2.2"/>
+  <g stroke="#111" stroke-width="1.5">
+    <line x1="74" y1="36" x2="226" y2="88" marker-end="url(#aw)"/>
+    <line x1="74" y1="92" x2="226" y2="92" marker-end="url(#aw)"/>
+    <line x1="100" y1="150" x2="226" y2="97" marker-end="url(#aw)"/>
+  </g>
+  <text x="4" y="40" font-size="12">ドリル</text>
+  <text x="4" y="96" font-size="12">フック</text>
+  <text x="4" y="154" font-size="12">隣人に借りる</text>
+  <text x="239" y="207" font-size="12" text-anchor="middle" class="navy">穴</text>
+</svg>
+</figure>
+
+<p>穴が欲しいとわかっている人なら、代わりに粘着フックを使うか、隣人にドリルを借りるかもしれません。本当に達成したいことは何かを問うと、最初のアイデアが隠していた答えが見えてきます。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">解決策を探す前に、本当に達成したいことを、解決策に一切触れない形で書き出しましょう。</div></div>
+
+<div class="sec"><div class="num">SECTION 07</div><h2>本当の制約と、受け継がれた制約</h2></div>
+<p>制約の中には事実から生じるものがあり、それには工夫して対処するしかありません。一方、習慣から生じる制約もあります。ずっと昔に誰かが、もう存在しない理由で決め、それ以来、誰もが疑問を持たずに従ってきたものです。</p>
+
+<figure>
+<svg width="280" height="180" viewBox="0 0 280 180">
+  <text x="30" y="14" font-size="11.5" text-anchor="middle" class="navy">カット</text>
+  <text x="250" y="14" font-size="11.5" text-anchor="middle" class="navy">カット</text>
+  <path d="M50,98 L50,48 Q140,24 230,48 L230,98 Z" fill="#e8e9ec"/>
+  <path d="M50,48 Q140,24 230,48" fill="none" stroke="#111" stroke-width="2"/>
+  <path d="M50,48 C14,56 8,92 50,98" fill="none" stroke="#1f3566" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M230,48 C266,56 272,92 230,98" fill="none" stroke="#1f3566" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="50" y1="22" x2="50" y2="100" stroke="#1f3566" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="230" y1="22" x2="230" y2="100" stroke="#1f3566" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M34,98 L246,98 L236,142 L44,142 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="113" y="56" width="54" height="22" fill="#fff"/>
+  <text x="140" y="72" font-size="12" text-anchor="middle">ハム</text>
+  <text x="140" y="172" font-size="11.5" text-anchor="middle">祖母の小さな焼き鍋</text>
+</svg>
+</figure>
+
+<p>ある女性の古い話があります。彼女はいつも、ハムをオーブンに入れる前に両端を切り落としていました。娘がその理由を尋ねると、自分の母親がいつもそうしていたからだと答えました。そこで祖母に聞いてみると、祖母は笑いました。祖母の焼き鍋はハムを丸ごと入れるには小さすぎたので、収まるように端を切っていただけだったのです。三世代にわたって、一つの小さな鍋のために作られたルールに従ってきたのでした。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">「そういうものだから」と言われたら、誰が最初にそれを決めたのか、なぜなのかを尋ねましょう。その理由がもう当てはまらないなら、そのルールも当てはまりません。</div></div>
+
+<div class="sec"><div class="num">SECTION 08</div><h2>最小限と比べる</h2></div>
+<p>役に立つテストは、ゼロから始めたとしたら、最も単純で、最も安く、最も速いバージョンはどんなものかを問うことです。その最小限と今やっていることとの差を見れば、現在のやり方のどれだけが必要ではなく習慣によるものかがわかります。</p>
+
+<figure>
+<svg width="280" height="150" viewBox="0 0 280 150">
+  <line x1="78" y1="2" x2="78" y2="148" stroke="#111" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <text x="62" y="44" font-size="12" text-anchor="end">現状</text>
+  <rect x="70" y="16" width="204" height="44" rx="6" fill="#dde3ee" stroke="#111" stroke-width="1.8"/>
+  <line x1="78" y1="16" x2="78" y2="60" stroke="#111" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <rect x="92" y="26" width="164" height="24" fill="#fff"/>
+  <text x="174" y="43" font-size="12" text-anchor="middle">誰も読まないページ</text>
+  <text x="62" y="118" font-size="12" text-anchor="end">最小限</text>
+  <rect x="70" y="92" width="18" height="44" rx="6" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="98" y="118" font-size="12">20分</text>
+</svg>
+</figure>
+
+<p>毎週金曜日の午後を、10ページの週次報告書の作成に費やしている人を想像してみてください。その報告書が何のためにあるのかを尋ねると、上司はそこから3つの数字だけを使って、翌週の計画を立てていることがわかります。最小限のバージョンはその3つの数字で、まとめるのに20分しかかかりません。残りの3時間は、誰も読まないページに費やされているのです。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">時間やお金を多く使っているものについては、それでも役目を果たせる最小のバージョンを考えましょう。そして、なぜそれ以上のことをしているのかを問いましょう。</div></div>
+
+<div class="sec"><div class="num">SECTION 09</div><h2>土台から組み立て直す</h2></div>
+<p>問題を分解するのは、仕事の半分にすぎません。残りの半分は、以前のやり方をコピーせずに、事実を新しい方法で組み立て直すことです。</p>
+
+<figure>
+<svg width="300" height="160" viewBox="0 0 300 160">
+  <defs>
+    <marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1f3566" stroke-width="1.6"/></marker>
+  </defs>
+  <g stroke="#111" stroke-width="2" fill="#fff">
+    <rect x="22" y="10" width="30" height="30" rx="5" transform="rotate(10 37 25)"/>
+    <rect x="62" y="4" width="30" height="30" rx="5" transform="rotate(-8 77 19)"/>
+    <rect x="8" y="58" width="30" height="30" rx="5" transform="rotate(6 23 73)"/>
+    <rect x="50" y="72" width="30" height="30" rx="5" transform="rotate(12 65 87)"/>
+    <rect x="92" y="50" width="30" height="30" rx="5" transform="rotate(-4 107 65)"/>
+    <rect x="32" y="92" width="30" height="30" rx="5" transform="rotate(-6 47 107)"/>
+    <rect x="102" y="92" width="30" height="30" rx="5" transform="rotate(4 117 107)"/>
+  </g>
+  <line x1="150" y1="64" x2="178" y2="64" stroke="#1f3566" stroke-width="2.2" marker-end="url(#an)"/>
+  <g stroke="#111" stroke-width="2" fill="#dde3ee">
+    <rect x="196" y="92" width="30" height="30" rx="5"/>
+    <rect x="196" y="58" width="30" height="30" rx="5"/>
+    <rect x="196" y="24" width="30" height="30" rx="5"/>
+    <rect x="230" y="24" width="30" height="30" rx="5"/>
+    <rect x="264" y="24" width="30" height="30" rx="5"/>
+    <rect x="264" y="58" width="30" height="30" rx="5"/>
+    <rect x="264" y="92" width="30" height="30" rx="5"/>
+  </g>
+  <line x1="2" y1="124" x2="298" y2="124" stroke="#111" stroke-width="1.6"/>
+  <text x="70" y="146" font-size="12" text-anchor="middle">事実</text>
+  <text x="245" y="146" font-size="12" text-anchor="middle">新しい答え</text>
+</svg>
+</figure>
+
+<p>ロケットの材料がそれほど安いとわかったあと、マスクはロケットをもっと安く買おうとはしませんでした。彼はSpaceXという会社を立ち上げ、原材料を購入し、部品の大半を自社で製造しました。その後の数年で、同社はロケットを着陸させて再び飛ばす方法を身につけました。これは従来のロケットメーカーが一度もやったことのないことで、打ち上げ費用は他社の数分の一にまで下がりました。材料はずっと安かったのです。変わったのは、誰かが古いロケットの作り方からではなく、材料そのものから組み立てたことでした。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">事実がそろったら、それだけをもとに答えを設計しましょう。他の人のやり方と比べるのは、答えができあがってからにします。</div></div>
+
+<div class="sec"><div class="num">SECTION 10</div><h2>簡単に説明する</h2></div>
+<p>平易な言葉で説明できないなら、おそらくまだ十分に分解できていません。難しい言葉や専門用語は、理解が途切れている場所をちょうど覆い隠していることがよくあります。</p>
+
+<figure>
+<svg width="290" height="110" viewBox="0 0 290 110">
+  <defs>
+    <marker id="an2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1f3566" stroke-width="1.6"/></marker>
+  </defs>
+  <text x="82" y="35" font-size="12" text-anchor="end">難しい言葉</text>
+  <path d="M100,30 C112,36 118,44 126,34 C136,18 142,10 152,24 C162,40 164,58 176,44 C186,30 188,4 196,10 C202,16 204,26 206,34" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="96" cy="30" r="5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="216" y="35" font-size="12">迷子になる</text>
+  <text x="82" y="89" font-size="12" text-anchor="end">平易な言葉</text>
+  <line x1="101" y1="84" x2="204" y2="84" stroke="#1f3566" stroke-width="2" marker-end="url(#an2)"/>
+  <circle cx="96" cy="84" r="5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="216" y="89" font-size="12">伝わる</text>
+</svg>
+</figure>
+
+<p>物理学者のリチャード・ファインマンは、物理学のある難しい論点について、大学1年生向けの講義を準備するよう頼まれたことがあります。数日後、彼は戻ってきて、できなかったと言いました。学生のレベルまで落とし込めなかったのです。そして、それはまだ誰も本当には理解していないということだ、と言いました。ファインマンにとって、何かを簡単に説明できるかどうかが、本当に理解しているかどうかの試金石だったのです。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">その問題について何も知らない人に、声に出して説明してみましょう。言葉に詰まったところや、難しい言葉に頼りたくなったところに、まだ理解していないことがあります。</div></div>
+
+<div class="sec"><div class="num">SECTION 11</div><h2>信じる前に試す</h2></div>
+<p>第一原理から組み立てた答えは、その土台にある事実と同じだけの確かさしかありません。もしその「事実」の一つが思い込みだとわかれば、どれほど慎重に推論していても、その上に築いたものすべてが間違っている可能性があります。</p>
+
+<figure>
+<svg width="300" height="170" viewBox="0 0 300 170">
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#111" stroke-width="1.6"/></marker>
+    <marker id="ak2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1f3566" stroke-width="1.6"/></marker>
+  </defs>
+  <rect x="2" y="72" width="82" height="40" rx="6" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="43" y="97" font-size="12.5" text-anchor="middle">計画</text>
+  <line x1="84" y1="92" x2="122" y2="92" stroke="#111" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="124" y="72" width="114" height="40" rx="6" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="181" y="97" font-size="12.5" text-anchor="middle">小さなテスト</text>
+  <rect x="226" y="2" width="72" height="42" rx="6" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="262" y="28" font-size="12.5" text-anchor="middle">実行する</text>
+  <rect x="226" y="138" width="72" height="30" rx="6" fill="#fff" stroke="#1f3566" stroke-width="2"/>
+  <text x="262" y="158" font-size="12.5" text-anchor="middle" class="navy">やめる</text>
+  <line x1="238" y1="80" x2="256" y2="46" stroke="#111" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="238" y1="104" x2="256" y2="136" stroke="#1f3566" stroke-width="1.6" marker-end="url(#ak2)"/>
+  <text x="200" y="56" font-size="10.5" text-anchor="middle">成功</text>
+  <text x="208" y="132" font-size="10.5" text-anchor="middle" class="navy">失敗</text>
+</svg>
+</figure>
+
+<p>自宅でケーキを売って生計を立てられると考えた人を想像してみてください。計算は慎重ですが、すべてが一つの思い込みの上に成り立っています。近所の人がケーキ1個に30ドル払ってくれる、という思い込みです。仕事を辞める前に、週末のマーケットで何度か売ってみれば、まさにその点を試せます。誰も買わなかったとしても、失うのは収入ではなく、数回の週末だけです。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">新しい計画が最も依存している思い込みを一つ見つけ、計画に踏み切る前に、小さく安い方法でそれを試しましょう。</div></div>
+
+<div class="sec"><div class="num">SECTION 12</div><h2>使うべきでないとき</h2></div>
+<p>第一原理思考は時間がかかり、疲れるものです。あらゆる決断でこれをやっていたら、他のことをする時間がなくなります。うまくいくものをコピーするのが、日常生活のほとんどの場面では正しい選択です。卵のゆで方を土台から推論する必要はありません。</p>
+
+<figure>
+<svg width="260" height="140" viewBox="0 0 260 140">
+  <path d="M100,124 L122,22 L144,124 Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="56" y1="126" x2="200" y2="126" stroke="#111" stroke-width="1.6"/>
+  <line x1="32" y1="2" x2="214" y2="42" stroke="#111" stroke-width="3"/>
+  <!-- left pan (light, high) -->
+  <line x1="32" y1="2" x2="10" y2="36" stroke="#111" stroke-width="1.3"/>
+  <line x1="32" y1="2" x2="54" y2="36" stroke="#111" stroke-width="1.3"/>
+  <circle cx="32" cy="30" r="5" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  <path d="M4,36 L60,36 C58,50 6,50 4,36 Z" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <!-- right pan (heavy, low) -->
+  <rect x="200" y="42" width="30" height="30" rx="4" fill="#dde3ee" stroke="#111" stroke-width="1.8"/>
+  <path d="M186,72 L246,72 C244,88 188,88 186,72 Z" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="32" y="78" font-size="11.5" text-anchor="middle">小：コピー</text>
+  <text x="214" y="108" font-size="11.5" text-anchor="middle" class="navy">大：掘り下げる</text>
+</svg>
+</figure>
+
+<p>これが努力に見合うのは、三つの状況です。行き詰まっていて、いつもの答えが通用しなくなったとき。決断が大きく、やり直しが難しいとき。そして、周りの誰もが理由を説明できないまま同じことをしているとき。こうした場合、掘り下げに費やした時間は何倍にもなって返ってきます。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">小さな日常の決断ではコピーしましょう。第一原理思考は、行き詰まっている問題や、多くのことがかかっている問題のためにとっておきます。</div></div>
+
+<div class="sec"><div class="num">SECTION 13</div><h2>実例：運動する時間がない</h2></div>
+<p>マークは体を鍛えたいと思っていますが、長時間働いていて、時間がないと言います。彼の頭の中では、体を鍛えるとは、ジムに入会し、車で通い、1時間のトレーニングを週4回することです。それが生活に収まらないので、何もしていません。</p>
+<p class="in">分解してみると、彼の計画は三つの思い込みの上に成り立っています。ジムが必要だということ、1時間必要だということ、そして週4回必要だということです。その下にある事実はもっと単純です。筋肉は少しずつ重くなる負荷に逆らって働くことで強くなり、心臓はしばらく激しく働かされることで鍛えられます。どちらの事実にも、ジムは出てきません。</p>
+
+<figure>
+<svg width="290" height="120" viewBox="0 0 290 120">
+  <text x="80" y="28" font-size="12" text-anchor="end">ジムの計画</text>
+  <rect x="90" y="4" width="196" height="40" rx="6" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <g stroke="#111" stroke-width="1.4"><line x1="139" y1="4" x2="139" y2="44"/><line x1="188" y1="4" x2="188" y2="44"/><line x1="237" y1="4" x2="237" y2="44"/></g>
+  <text x="188" y="64" font-size="11" text-anchor="middle">週に約6時間</text>
+  <text x="80" y="104" font-size="12" text-anchor="end">組み立て直し後</text>
+  <rect x="90" y="80" width="36" height="40" rx="6" fill="#dde3ee" stroke="#111" stroke-width="1.8"/>
+  <g stroke="#111" stroke-width="1.4"><line x1="102" y1="80" x2="102" y2="120"/><line x1="114" y1="80" x2="114" y2="120"/></g>
+  <text x="136" y="104" font-size="12" class="navy">1時間</text>
+</svg>
+</figure>
+
+<p>こうした事実から組み立て直すと、マークの計画は、自宅で20分、週3回、自分の体重を使い、毎回前回より少しだけきつくする、というものになります。これなら、今ある時間に収まります。</p>
+
+<div class="sec"><div class="num">SECTION 14</div><h2>実例：必要なかった講座</h2></div>
+<p>サラはカスタマーサービスの仕事をしていて、マーケティングの仕事に移りたいと考えています。そのためにはまずマーケティングの資格が必要だと思い込んでおり、それには4万ドルと2年がかかるため、長い間そのために貯金してきました。</p>
+
+<figure>
+<svg width="320" height="200" viewBox="0 0 320 200">
+  <defs>
+    <marker id="aj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#111" stroke-width="1.6"/></marker>
+    <marker id="aj2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1f3566" stroke-width="1.6"/></marker>
+  </defs>
+  <path d="M56,92 C56,50 70,30 102,28" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <path d="M234,28 C262,30 272,56 276,86" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aj)"/>
+  <rect x="102" y="10" width="132" height="38" rx="5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="168" y="34" font-size="12.5" text-anchor="middle">資格を取る</text>
+  <text x="168" y="68" font-size="10.5" text-anchor="middle">4万ドルと2年</text>
+  <path d="M56,104 C58,140 80,150 110,150" fill="none" stroke="#1f3566" stroke-width="2"/>
+  <path d="M226,150 C256,150 270,130 278,104" fill="none" stroke="#1f3566" stroke-width="2" marker-end="url(#aj2)"/>
+  <rect x="110" y="131" width="116" height="38" rx="5" fill="#fff" stroke="#1f3566" stroke-width="2"/>
+  <text x="168" y="155" font-size="12.5" text-anchor="middle" class="navy">1つの実績づくり</text>
+  <text x="168" y="190" font-size="10.5" text-anchor="middle">無料、数か月</text>
+  <circle cx="56" cy="98" r="5.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <circle cx="280" cy="98" r="5.5" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="46" y="103" font-size="12" text-anchor="end">現在</text>
+  <text x="291" y="103" font-size="12">仕事</text>
+</svg>
+</figure>
+
+<p>確かめるために、彼女はマーケティングの求人を30件読み、その職種の採用担当者2人に話を聞きます。求人のほとんどは資格に触れていますが、採用担当者は2人とも、実際に見ているのは、候補者が顧客を呼び込めるという証拠だと言います。資格はそれを示す一つの方法にすぎず、証拠そのものではないのです。</p>
+<p class="in">組み立て直した彼女の計画は、地元のお店のために小さなマーケティングキャンペーンを無料で行い、その成果を測定し、その結果を面接に持っていくことです。かかるのは2年と4万ドルではなく、数か月分の夜の時間です。</p>
+
+<div class="sec"><div class="num">SECTION 15</div><h2>なぜ居心地が悪いのか</h2></div>
+<p>他の誰もが受け入れていることについて基本的な質問をすると、最初は理解が遅い人のように見えます。会議で「なぜこのやり方なのですか？」と聞くと、他の皆がわかっている当たり前のことを見落としているかのように、素朴に聞こえることがあります。</p>
+
+<figure>
+<svg width="280" height="160" viewBox="0 0 280 160">
+  <path d="M28,2 L252,2 Q264,2 264,14 L264,84 Q264,96 252,96 L106,96 L66,130 L80,96 L28,96 Q16,96 16,84 L16,14 Q16,2 28,2 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+  <text x="140" y="54" font-size="13" text-anchor="middle">なぜこのやり方なの？</text>
+  <text x="166" y="150" font-size="12" text-anchor="middle" class="navy">多くの場合、誰も知らない</text>
+</svg>
+</figure>
+
+<p>ほとんどの人は、ここで止まってしまいます。質問が間違っていたからではなく、質問がどう見えるかを気にして止まるのです。実際には、周りの人も答えを知らないことがよくあります。ハムの家族と同じように、前からあったものに従ってきただけなのです。気まずさを感じるのは、たいてい、長い間誰も確かめていないことについて質問しているサインです。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">基本的な質問をするときは、気まずく感じるものだと覚悟しておきましょう。それでも質問し、誰も答えを持っていないことがどれほど多いかに注目しましょう。</div></div>
+
+<div class="sec"><div class="num">SECTION 16</div><h2>どんな問題も1ページで分解する方法</h2></div>
+<p>問題は、頭の中よりも紙の上の方が分解しやすいものです。紙の上なら、すべての思い込みを一度に見渡せるからです。</p>
+
+<figure>
+<svg width="180" height="240" viewBox="0 0 180 240">
+  <path d="M2,2 L152,2 L176,26 L176,238 L2,238 Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M152,2 L152,26 L176,26" fill="none" stroke="#111" stroke-width="1.5"/>
+  <line x1="20" y1="34" x2="132" y2="34" stroke="#111" stroke-width="3"/>
+  <g fill="none" stroke="#111" stroke-width="1.6">
+    <ellipse cx="85" cy="72" rx="74" ry="10"/>
+    <ellipse cx="68" cy="156" rx="56" ry="10"/>
+    <ellipse cx="74" cy="212" rx="62" ry="10"/>
+  </g>
+  <g stroke="#111" stroke-width="1.3">
+    <line x1="22" y1="72" x2="148" y2="72"/>
+    <line x1="22" y1="100" x2="132" y2="100"/>
+    <line x1="22" y1="128" x2="158" y2="128"/>
+    <line x1="22" y1="156" x2="116" y2="156"/>
+    <line x1="22" y1="184" x2="138" y2="184"/>
+    <line x1="22" y1="212" x2="128" y2="212"/>
+  </g>
+  <g stroke="#1f3566" stroke-width="2.2">
+    <line x1="16" y1="103" x2="134" y2="96"/>
+    <line x1="16" y1="131" x2="162" y2="124"/>
+    <line x1="16" y1="187" x2="142" y2="180"/>
+  </g>
+</svg>
+</figure>
+
+<ol class="steps">
+  <li>ページの一番上に、問題を一文で書きます。</li>
+  <li>その下に、問題について信じていることをすべて、1行に1つずつ書きます。</li>
+  <li>自分で確かめていないものを、すべて線で消します。</li>
+  <li>残ったものを丸で囲みます。これがあなたの事実です。</li>
+  <li>丸で囲んだ事実だけを使って、問題を解決する3つの異なる方法を書き出します。</li>
+</ol>
+
+<div class="sec"><div class="num">SECTION 17</div><h2>思い込みを崩す5つの質問</h2></div>
+<p>何かが事実なのか思い込みなのか確信が持てないとき、次の5つの質問がたいてい答えを教えてくれます。</p>
+
+<figure>
+<svg width="200" height="170" viewBox="0 0 200 170">
+  <circle cx="100" cy="72" r="50" fill="#fff" stroke="#111" stroke-width="3"/>
+  <line x1="136" y1="108" x2="172" y2="146" stroke="#111" stroke-width="8" stroke-linecap="butt"/>
+  <text x="100" y="78" font-size="14" text-anchor="middle">信念</text>
+  <g font-size="13" class="navy">
+    <text x="100" y="12" text-anchor="middle" class="navy">?</text>
+    <text x="36" y="44" text-anchor="middle" class="navy">?</text>
+    <text x="164" y="44" text-anchor="middle" class="navy">?</text>
+    <text x="36" y="116" text-anchor="middle" class="navy">?</text>
+    <text x="164" y="116" text-anchor="middle" class="navy">?</text>
+  </g>
+</svg>
+</figure>
+
+<p class="q"><b>どうしてそれが正しいとわかるのか？</b> 答えが「みんながそう言っている」なら、それは思い込みです。</p>
+<p class="q"><b>この考えはどこから来たのか？</b> 多くの考えは、ずっと昔の一人の人物や一つの出来事から始まっています。</p>
+<p class="q"><b>それを信じると誰が得をするのか？</b> 他の誰かの利益になる考えは、もっとよく見る価値があります。</p>
+<p class="q"><b>何があれば、それが間違いだと証明できるのか？</b> 何も思いつかないなら、本当には確かめていないということです。</p>
+<p class="q"><b>もしそれが正しくなかったら、自分はどうするか？</b> その答えは、これまで見過ごしてきた選択肢を示してくれることがよくあります。</p>
+
+<div class="rule"><div class="lbl">ルール</div><div class="txt">大きな決断をする前に、その決断が最も依存している考えを、5つの質問すべてにかけてみましょう。</div></div>
+
+</div>
+</body>
+</html>
